@@ -4,6 +4,8 @@ import (
 	_ "embed"
 	"fmt"
 	"math"
+	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -83,7 +85,9 @@ func Part2(input string) int {
 }
 
 func main() {
-	fmt.Println("2026 day 01 solution")
+	_, file, _, _ := runtime.Caller(0)
+	dayDir := filepath.Dir(file)
+	fmt.Printf("%s day %s solution\n", filepath.Base(filepath.Dir(dayDir)), filepath.Base(dayDir))
 
 	start := time.Now()
 	fmt.Println("* Part1:")
