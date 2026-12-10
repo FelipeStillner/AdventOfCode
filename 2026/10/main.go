@@ -180,7 +180,7 @@ func Heuristic(lab []string, p Positions) int {
 	return maxDist
 }
 
-func BFS2(lab []string, initPos Positions) (bool, int) {
+func Astar(lab []string, initPos Positions) (bool, int) {
 	visited := make(map[string]int)
 
 	q := make([][]Positions, 1000)
@@ -238,7 +238,7 @@ func Part2(input string) int {
 	for _, lab := range labs {
 		initPos := GetInitialPos(lab)
 
-		ok, res := BFS2(lab, initPos)
+		ok, res := Astar(lab, initPos)
 		if ok {
 			total *= res
 		}
